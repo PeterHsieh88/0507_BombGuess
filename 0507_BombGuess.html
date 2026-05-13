@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>猜數字遊戲</h1>
+    <p>請輸入1~100整數</p>
+    <input type="text" id="num-input" />
+    <button class="btn">看結果</button>
+    <div class="result-area"></div>
+
+    <script>
+      let min = 0;
+      let max = 100;
+      const bomb = Math.floor(Math.random() * max) + min;
+
+      const input = document.querySelector("#num-input");
+      const myBtn = document.querySelector(".btn");
+      const resultArea = document.querySelector(".result-area");
+
+      function isTruthy(input) {
+        if (input < bomb) {
+          min = input;
+          return `請輸入${min}~${max}的數字`;
+        } else if (input > bomb) {
+          max = input;
+          return `請輸入${min}~${max}的數字`;
+        } else if (input === bomb) {
+          return `恭喜你猜中數字${bomb}`;
+        }
+      }
+
+      //註冊事件監聽器
+      myBtn.addEventListener("click", function () {
+        // console.log("你點了Btn");
+        console.log(`input的值: ${input.value}`);
+        resultArea.textContent = isTruthy(parseInt(input.value));
+      });
+    </script>
+  </body>
+</html>
